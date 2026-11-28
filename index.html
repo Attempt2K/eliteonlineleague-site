@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Elite Online League: a top-down team shooter set in a 1992 town that something crawled out of. Four teams, a price on every head. Pre-alpha, work in progress.">
-<meta property="og:title" content="Elite Online League">
-<meta property="og:description" content="Lansing, 1992. Signal lost. A top-down team shooter in pre-alpha.">
-<meta property="og:image" content="https://eliteonlineleague.com/img/still01-1119.jpg">
-<title>Elite Online League</title>
+<meta name="description" content="Scatterfall: a top-down team shooter. Lansing, 1992. A spacecraft breaks up over the city, alien material rains down, and the neighbourhoods go to war over it. Pre-alpha, work in progress.">
+<meta property="og:title" content="Scatterfall">
+<meta property="og:description" content="The sky fell on Lansing. Now the city's at war. A top-down team shooter in pre-alpha.">
+<meta property="og:image" content="https://scatterfall.com/img/still01-1119.jpg">
+<title>Scatterfall</title>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="img/logo.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -38,6 +38,7 @@ a:focus-visible, button:focus-visible { outline: 2px dashed var(--amber); outlin
 /* hero */
 .hero { position: relative; min-height: 86vh; display: grid; align-items: end; overflow: hidden; border-bottom: 1px solid var(--rule); }
 .hero > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(.35) contrast(1.1) brightness(.75); }
+.hero > .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
 .hero > canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .32; mix-blend-mode: screen; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(2,6,4,.25) 0%, rgba(2,6,4,.55) 45%, var(--void) 97%), rgba(0,40,12,.28); }
 .hero-inner { position: relative; z-index: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 56px 16px 44px; display: grid; gap: 14px; }
@@ -68,6 +69,11 @@ h2::after { content: ""; flex: 1 1 60px; border-bottom: 1px dashed var(--rule); 
 .tag { justify-self: start; font-family: var(--crt); font-size: 1.05rem; color: var(--amber-ink); background: var(--amber); padding: 0 8px; letter-spacing: .06em; }
 .update h3 { font-family: var(--crt); font-weight: 400; font-size: 2.1rem; line-height: 1; margin: 0; color: var(--phos); }
 .update p { margin: 0; color: var(--dim); max-width: 64ch; }
+.notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; }
+@media (max-width: 760px) { .notes { grid-template-columns: minmax(0, 1fr); } }
+.notes b { font-family: var(--crt); font-weight: 400; font-size: 1.4rem; color: var(--amber); }
+.notes ul { margin: 4px 0 0; padding-left: 18px; color: var(--dim); }
+.notes li { margin: 2px 0; }
 figure { margin: 0; display: grid; gap: 6px; }
 figure img, figure video { width: 100%; height: auto; display: block; border: 1px solid var(--rule); filter: saturate(.9); }
 figcaption { color: var(--dim); font-size: .88rem; }
@@ -111,23 +117,26 @@ figcaption::before { content: "// "; color: var(--faint); }
 footer { border-top: 1px solid var(--rule); color: var(--faint); font-family: var(--crt); font-size: 1.1rem; }
 footer div { max-width: 1100px; margin: 0 auto; padding: 18px 16px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
 footer a { color: var(--dim); }
-@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } .hero > canvas { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } .hero > .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
+.hero > canvas { display: none; } }
 </style>
 </head>
 <body>
-<section class="hero" aria-label="Elite Online League">
+<section class="hero" aria-label="Scatterfall">
   <video src="img/gameplay-1119.mp4" poster="img/still01-1119.jpg" width="1280" height="720" autoplay muted loop playsinline preload="auto" aria-label="48 seconds of pre-alpha gameplay: street fights across the city, the dropship recall, the ping system and the death screen"><img src="img/fight1-1119.gif" alt="A looping street firefight from the pre-alpha build"></video>
+  <!-- POSTER SLOT: save the finished poster as img/poster.jpg (about 1920x1080, subject on the right) and it shows over the video. Until then the video plays. -->
+  <img class="poster" src="img/poster.jpg" alt="" onerror="this.remove()">
   <canvas id="rain" aria-hidden="true"></canvas>
   <div class="hero-inner">
-    <pre class="boot glow" id="boot" aria-hidden="true">EOL//OS v1.92  (c) 1992
+    <pre class="boot glow" id="boot" aria-hidden="true">SCATTERFALL//OS v1.92  (c) 1992
 &gt; DIALING LANSING_NET ........ <span class="ok">CONNECTED</span>
-&gt; LOADING BOUNTY BOARD ........ <span class="ok">OK</span>
-&gt; SCANNING SECTOR ............. <span class="warn">4 HOSTILE TEAMS</span>
+&gt; TRACKING DEBRIS FIELD ...... <span class="warn">SCATTERED</span>
+&gt; SCANNING WARDS .............. <span class="warn">8 HOSTILE TEAMS</span>
 &gt; CONTAINMENT STATUS .......... <span class="warn">FAILED</span></pre>
-    <div class="logo-row"><img src="img/logo.png" width="512" height="512" alt="EOL '92 logo: chunky EOL letters on a blue and green globe, Elite Online League around the bottom"><span class="status glow">BUILD: PRE-ALPHA // WORK IN PROGRESS</span></div>
-    <h1 class="glow">Elite Online League</h1>
-    <p class="tagline glow">The town went dark. The bounty board didn't.<span class="cursor" aria-hidden="true"></span></p>
-    <p class="lede">A top-down team shooter set in a 1992 Michigan town that something crawled out of. Four teams, one town, a price on every head, and a hundred soldiers who fight back.</p>
+    <div class="logo-row"><span class="status glow">BUILD: PRE-ALPHA // WORK IN PROGRESS</span></div>
+    <h1 class="glow">Scatterfall</h1>
+    <p class="tagline glow">The sky fell on Lansing. Now the city's at war.<span class="cursor" aria-hidden="true"></span></p>
+    <p class="lede">Lansing, Michigan, 1992. A spacecraft breaks up on re-entry and rains alien material across the city. Every neighbourhood wants it, and the streets go to war: a top-down team shooter with eight teams, a price on every head, and a hundred soldiers who fight back.</p>
     <div class="cta">
       <a class="btn solid" href="https://ko-fi.com/eliteonlineleague" target="_blank" rel="noopener">Support the build</a>
       <a class="btn" href="#uplink">Follow the build</a>
@@ -141,12 +150,18 @@ footer a { color: var(--dim); }
   <section aria-labelledby="latesth">
     <h2 id="latesth"><span class="dir">[01]</span>Latest transmission</h2>
     <div class="win update">
-      <div class="win-bar"><span>TRANSMISSION_1119.TXT</span><span>NOV 19 2026</span></div>
+      <div class="win-bar"><span>TRANSMISSION_1128.TXT</span><span>NOV 28 2026</span></div>
       <div class="win-body">
-        <span class="tag">PRE-ALPHA</span>
-        <h3 class="glow">First gameplay - pre-alpha</h3>
-        <p>Night city firefights, 60 soldiers, dropship recall and more. Still early, with months to go, but here's where we are.</p>
-        <div class="cta"><a class="btn solid" href="https://ko-fi.com/eliteonlineleague" target="_blank" rel="noopener">Support on Ko-fi</a><a class="btn" href="#uplink">Follow the build</a></div>
+        <span class="tag">DEV UPDATE // NOV 19 - NOV 28</span>
+        <h3 class="glow">Eight teams, smarter bots, more frames</h3>
+        <p>Nine days of building. The city got bigger, the fights got smarter, and it all runs faster.</p>
+        <div class="notes">
+          <div><b>Modes + world</b><ul><li>Roam War is live: a never-ending fight for the city, eight teams.</li><li>Event rotation: King of the Hill, Crown, Frenzy, High-Value Target, Artillery, Heist and the new Supply Drop.</li><li>Supply Drop: a crate falls into a ring. Hold it for the cash and a rare item.</li><li>Motor Pool: buy and roll out vehicles.</li></ul></div>
+          <div><b>Combat + bots</b><ul><li>Bots turn on whoever shoots them, and hurt bots go find a medic.</li><li>Roamers move as squads; leaders pull stragglers into the push.</li><li>Faster grenades and smoother big flag fights.</li></ul></div>
+          <div><b>Look + menus</b><ul><li>New kill effects: Fireworks, Confetti Cannon, Shockwave Stamp, Ghost Rise, Lightning Strike.</li><li>A night lighting pass across the whole map.</li><li>A graphics page where every option shows its FPS cost.</li></ul></div>
+          <div><b>Online + speed</b><ul><li>Host and Join: our first two-PC match worked.</li><li>About 60 to 100+ FPS with 100 bots on our test PC.</li><li>Next: better blood, wings and capes, and online with friends.</li></ul></div>
+        </div>
+        <div class="cta"><a class="btn solid" href="https://ko-fi.com/eliteonlineleague" target="_blank" rel="noopener">Support on Ko-fi</a><a class="btn" href="#uplink">Get the updates</a></div>
       </div>
     </div>
   </section>
@@ -158,6 +173,8 @@ footer a { color: var(--dim); }
       <figure role="listitem"><img src="img/still03-1119.jpg" width="1920" height="1080" alt="A firefight at a city crossroads: soldiers from several teams trading fire across the crosswalks, with an explosion in the middle" loading="lazy"><figcaption>Firefight at the crossroads. Pre-alpha.</figcaption></figure>
       <figure role="listitem"><img src="img/still05-1119.jpg" width="1920" height="1080" alt="The death screen over a fight along a store wall: who killed you, the bounty you lost and the respawn countdown" loading="lazy"><figcaption>The death screen: who got you, the bounty you lost, the respawn timer. Pre-alpha.</figcaption></figure>
       <figure role="listitem"><img src="img/still07-1119.jpg" width="1920" height="1080" alt="A base yard seen from above, ringed by machine-gun and rocket turrets, with soldiers moving in at the bottom" loading="lazy"><figcaption>A base yard guarded by turrets. Pre-alpha.</figcaption></figure>
+      <figure role="listitem"><img src="img/townnight.jpg" alt="The town at night under sodium streetlights" loading="lazy"><figcaption>The town after dark. Pre-alpha.</figcaption></figure>
+      <figure role="listitem"><img src="img/compoundnight.jpg" alt="A walled compound at night during a firefight" loading="lazy"><figcaption>A compound fight at night. Pre-alpha.</figcaption></figure>
     </div>
     <div class="features" style="margin-top:16px">
       <figure><video src="img/recall-1119.mp4" poster="img/recall-1119-poster.jpg" width="560" height="316" autoplay muted loop playsinline preload="metadata" aria-label="A soldier is recalled by the dropship and returns to the home base"></video><figcaption><b>Dropship recall to home base</b>Pre-alpha, work in progress.</figcaption></figure>
@@ -174,7 +191,7 @@ footer a { color: var(--dim); }
     <h2 id="specsh"><span class="dir">[03]</span>System specs</h2>
     <div class="specs">
       <div class="spec"><h3><span>01</span>Bounty on every head</h3><p>Every kill raises your price. Cross $1,000 and a diamond spins next to your name, and the whole server starts hunting you. Top the board, or be the one who takes the top dog down.</p></div>
-      <div class="spec"><h3><span>02</span>Four teams, one town</h3><p>Four teams fight over the flags at once, each from its own walled compound with gates, corridors and turret pads. Take them, hold them, outlast the countdown.</p></div>
+      <div class="spec"><h3><span>02</span>Ward Wars</h3><p>Eight teams, one city. Every neighbourhood fights for the wreckage and the flags from its own walled compound, with gates, corridors and turret pads. Take ground, hold it, and keep the events coming.</p></div>
       <div class="spec"><h3><span>03</span>Soldiers who fight back</h3><p>Squads with leaders, medics who come running when you're hit, defenders, raiders and flag runners. Bots that dodge your grenades and shove you out of doorways.</p></div>
       <div class="spec"><h3><span>04</span>Read a class at a glance</h3><p>Team colour on the suit, class colour on the armour plates. You know what you're up against before the first shot. Nine classes, four command ranks.</p>
         <div class="classes"><span class="chip soldier">Soldier</span><span class="chip heavy">Heavy</span><span class="chip medic">Medic</span><span class="chip engineer">Engineer</span><span class="chip infiltrator">Infiltrator</span><span class="chip major">Major</span><span class="chip executioner">Executioner</span><span class="chip assault">Assault Trooper</span><span class="chip corroder">Corroder</span></div></div>
@@ -190,16 +207,16 @@ footer a { color: var(--dim); }
   <section class="lore" aria-labelledby="incident">
     <div>
       <h2 id="incident"><span class="dir">[04]</span>Incident log</h2>
-      <p>Autumn, 1992. A space company's ship comes down outside a small Michigan town: sodium streetlights, rental stores, beige computers and BMX bikes.</p>
-      <p>Something got out of the wreck. It learns to look like the people it takes. Now the town is a battlefield, the company wants its cargo back, and there is a price on everyone.</p>
+      <p>Autumn, 1992. A spacecraft coming home breaks up high over Lansing, Michigan. Pieces of it, and of whatever it was carrying, come down across the city: sodium streetlights, rental stores, beige computers and BMX bikes.</p>
+      <p>The material is worth a fortune, and something came down with it. The neighbourhoods arm up and fight over every crater, the people who launched it want it back, and there is a price on everyone.</p>
     </div>
     <div class="crt glow" role="img" aria-label="A green computer terminal showing an incident report from October 1992 and a running clock since containment failed">
       <span class="line">&gt; INCIDENT REPORT 92-1017</span>
       <span class="line">&gt; LOCATION: LANSING, MI</span>
-      <span class="line">&gt; OBJECT DOWN 0214 HRS</span>
-      <span class="line alert">&gt; CONTAINMENT: FAILED</span>
+      <span class="line">&gt; RE-ENTRY BREAKUP 0214 HRS</span>
+      <span class="line alert">&gt; DEBRIS FIELD: CITYWIDE</span>
       <span class="line">&gt; RESIDENTS ACCOUNTED: 1,204 OF 1,206</span>
-      <span class="line clock">&gt; T+ <span id="tplus">--:--:--:--</span> SINCE BREACH</span>
+      <span class="line clock">&gt; T+ <span id="tplus">--:--:--:--</span> SINCE SCATTERFALL</span>
       <span class="line">&gt; DO NOT TRUST THE COUNT<span class="cursor" aria-hidden="true"></span></span>
     </div>
   </section>
@@ -208,17 +225,34 @@ footer a { color: var(--dim); }
     <div class="win-bar"><span>UPLINK.EXE</span><span>OPEN CHANNEL</span></div>
     <div class="win-body">
       <h2 id="uplinkh" style="margin:0"><span class="dir">[05]</span>Follow the build</h2>
-      <p>Elite Online League is in pre-alpha. Everything here is the very start, with a lot of work ahead: classes, maps, sounds, vehicles and polish. It gets worked on every day. Drop a line and we'll keep you posted:</p>
-      <span class="addr glow">contact@eliteonlineleague.com</span>
+      <p>Scatterfall is in pre-alpha. Everything here is the very start, with a lot of work ahead: classes, maps, sounds, vehicles and polish. It gets worked on every day.</p>
+      <p>Want the updates and a spot in the first online tests? Email us and we'll put you on the list:</p>
+      <a class="addr glow" href="mailto:hello@scatterfall.com?subject=Put%20me%20on%20the%20Scatterfall%20list">hello@scatterfall.com</a>
+      <div class="cta" id="socials"></div>
       <p>Want to help build it? Every tip goes straight into the game: art, sound and the servers it will run on.</p>
       <div class="cta"><a class="btn solid" href="https://ko-fi.com/eliteonlineleague" target="_blank" rel="noopener">Support the build on Ko-fi</a><a class="btn" href="wishlist.html">See the wishlist</a></div>
     </div>
   </section>
 </main>
 
-<footer><div><span>&copy; 2026 ELITE ONLINE LEAGUE // EOL.SYS</span><span><a href="wishlist.html">WISHLIST</a> &middot; <a href="https://ko-fi.com/eliteonlineleague" target="_blank" rel="noopener">KO-FI</a> &middot; ELITEONLINELEAGUE.COM</span></div></footer>
+<footer><div><span>&copy; 2026 SCATTERFALL</span><span><a href="wishlist.html">WISHLIST</a> &middot; <a href="https://ko-fi.com/eliteonlineleague" target="_blank" rel="noopener">KO-FI</a> &middot; SCATTERFALL.COM</span></div></footer>
 
 <script>
+// Socials: paste a link once the account exists; empty ones stay hidden.
+var SOCIALS = [
+  ["Discord", ""],    // invite link, e.g. https://discord.gg/scatterfall
+  ["YouTube", ""],    // https://www.youtube.com/@scatterfall
+  ["X", ""],          // https://x.com/scatterfall
+  ["Instagram", ""],  // https://www.instagram.com/scatterfall
+  ["TikTok", ""],     // https://www.tiktok.com/@scatterfall
+  ["Twitch", ""],     // https://www.twitch.tv/scatterfall
+  ["Reddit", ""],     // https://www.reddit.com/r/scatterfall
+];
+(function () {
+  var box = document.getElementById('socials');
+  SOCIALS.forEach(function (x) { if (!x[1]) return; var a = document.createElement('a'); a.className = 'btn'; a.href = x[1]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = x[0]; box.appendChild(a); });
+  if (!box.children.length) box.remove();
+})();
 (function () {
   // T+ clock since 1992-10-17 02:14 (the incident report), ticking every second
   var start = Date.UTC(1992, 9, 17, 6, 14, 0); // 02:14 EDT
@@ -251,7 +285,7 @@ footer a { color: var(--dim); }
   // light code rain over the hero: low frame rate, stops when off screen
   var c = document.getElementById('rain');
   if (reduce || !c || !c.getContext) return;
-  var ctx = c.getContext('2d'), cols = [], fs = 16, glyphs = 'EOL1992$#0123456789ABCDEF<>/\\=+*'.split(''), visible = true, last = 0;
+  var ctx = c.getContext('2d'), cols = [], fs = 16, glyphs = 'SCATTERFALL1992$#0123456789ABCDEF<>/\\=+*'.split(''), visible = true, last = 0;
   function size() {
     c.width = c.offsetWidth; c.height = c.offsetHeight;
     cols = []; for (var x = 0; x < Math.ceil(c.width / fs); x++) cols.push(Math.random() * -50);
