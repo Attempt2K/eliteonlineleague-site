@@ -119,9 +119,12 @@ footer div { max-width: 1100px; margin: 0 auto; padding: 18px 16px; display: fle
 footer a { color: var(--dim); }
 @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } .hero > .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
 .hero > canvas { display: none; } }
+.navdl { position: fixed; top: 12px; right: 16px; z-index: 60; font-family: var(--crt); font-size: 1.3rem; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; color: var(--void); background: var(--green); padding: 2px 12px; }
+.navdl:hover { background: var(--amber); }
 </style>
 </head>
 <body>
+<a class="navdl" href="download.html">&gt; Download</a>
 <section class="hero" aria-label="Scatterfall">
   <video src="img/gameplay-1119.mp4" poster="img/still01-1119.jpg" width="1280" height="720" autoplay muted loop playsinline preload="auto" aria-label="48 seconds of pre-alpha gameplay: street fights across the city, the dropship recall, the ping system and the death screen"><img src="img/fight1-1119.gif" alt="A looping street firefight from the pre-alpha build"></video>
   <!-- POSTER SLOT: save the finished poster as img/poster.jpg (about 1920x1080, subject on the right) and it shows over the video. Until then the video plays. -->
@@ -138,7 +141,8 @@ footer a { color: var(--dim); }
     <p class="tagline glow">The sky fell on Lansing. Now the city's at war.<span class="cursor" aria-hidden="true"></span></p>
     <p class="lede">Lansing, Michigan, 1992. A spacecraft breaks up on re-entry and rains alien material across the city. Every neighbourhood wants it, and the streets go to war: a top-down team shooter with eight teams, a price on every head, and a hundred soldiers who fight back.</p>
     <div class="cta">
-      <a class="btn solid" href="https://ko-fi.com/eliteonlineleague" target="_blank" rel="noopener">Support the build</a>
+      <a class="btn solid" href="download.html">Play free</a>
+      <a class="btn" href="https://ko-fi.com/eliteonlineleague" target="_blank" rel="noopener">Support the build</a>
       <a class="btn" href="#uplink">Follow the build</a>
       <a class="btn" href="wishlist.html">The wishlist</a>
       <a class="btn" href="#incident">Incident log</a>

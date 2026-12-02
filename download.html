@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Download Scatterfall: a free top-down team shooter for Windows. Install it, open it, and join the online war for Lansing, 1992.">
+<meta property="og:title" content="Play Scatterfall free">
+<meta property="og:description" content="Download the free pre-alpha for Windows and join the fight for Lansing, 1992.">
+<meta property="og:image" content="https://scatterfall.com/img/still01-1119.jpg">
+<title>Download Scatterfall</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="img/logo.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script data-goatcounter="https://eliteonlineleague.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&display=swap">
+<style>
+:root {
+  --void: #020604; --term: #050c07; --panel: #071209; --rule: #12301a;
+  --green: #39ff6a; --phos: #8dfc9f; --dim: #5f9c6c; --faint: #2c5a38;
+  --amber: #ffb000; --amber-ink: #1a1000;
+  --crt: "VT323", "Lucida Console", Consolas, monospace;
+  --mono: "Share Tech Mono", "Lucida Console", Consolas, monospace;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--void); }
+body { margin: 0; background: var(--void); color: var(--phos); font-family: var(--mono); font-size: 16.5px; line-height: 1.65; }
+body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50; background: repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 2px, rgba(0,0,0,.22) 2px 3px); }
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 49; background: radial-gradient(ellipse at center, rgba(0,0,0,0) 60%, rgba(0,0,0,.55) 100%); }
+a { color: var(--green); }
+a:focus-visible { outline: 2px dashed var(--amber); outline-offset: 3px; }
+.glow { text-shadow: 0 0 6px rgba(57,255,106,.55), 0 0 18px rgba(57,255,106,.18); }
+.wrap { max-width: 1000px; margin: 0 auto; padding-inline: 16px; }
+header { border-bottom: 1px solid var(--rule); background: var(--panel); }
+header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 10px; flex-wrap: wrap; font-family: var(--crt); font-size: 1.25rem; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--green); text-decoration: none; text-transform: uppercase; }
+.brand img { width: 40px; height: 40px; }
+.top { padding-block: 40px 20px; display: grid; gap: 14px; }
+.path { font-family: var(--crt); font-size: 1.2rem; color: var(--dim); }
+h1 { font-family: var(--crt); font-weight: 400; font-size: clamp(2.4rem, 8vw, 4.6rem); line-height: .9; margin: 0; color: var(--green); text-transform: uppercase; }
+.lede { color: var(--dim); max-width: 64ch; margin: 0; }
+.big { display: grid; gap: 10px; justify-items: start; border: 1px solid var(--rule); background: var(--term); padding: 18px 20px; box-shadow: 0 0 24px rgba(57,255,106,.06) inset; }
+.dl { font-family: var(--crt); font-size: clamp(1.8rem, 6vw, 2.6rem); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; padding: 6px 22px; background: var(--green); color: var(--void); }
+.dl::before { content: "> "; }
+.dl:hover { background: var(--phos); }
+.dl.soon { background: transparent; color: var(--amber); border: 1px dashed var(--amber); cursor: default; }
+.dl.soon::before { content: ""; }
+.small { color: var(--dim); font-size: .95rem; margin: 0; }
+.warn { color: var(--amber); }
+h2 { font-family: var(--crt); font-weight: 400; font-size: 1.75rem; color: var(--green); margin: 36px 0 8px; text-transform: uppercase; }
+ol.steps { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+ol.steps b { color: var(--phos); font-weight: 400; }
+table { border-collapse: collapse; width: 100%; max-width: 640px; }
+td { border-bottom: 1px dashed var(--rule); padding: 6px 10px 6px 0; vertical-align: top; }
+td:first-child { color: var(--dim); white-space: nowrap; width: 9em; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.links a { font-family: var(--crt); font-size: 1.25rem; text-transform: uppercase; text-decoration: none; border: 1px solid var(--green); padding: 2px 12px; }
+#status { font-family: var(--crt); font-size: 1.25rem; color: var(--dim); }
+#status b { color: var(--green); font-weight: 400; }
+footer { border-top: 1px solid var(--rule); color: var(--faint); font-family: var(--crt); font-size: 1.1rem; margin-top: 56px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; padding-block: 18px; }
+footer a { color: var(--dim); }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/">Scatterfall</a><a href="https://ko-fi.com/eliteonlineleague" target="_blank" rel="noopener">&gt; Support on Ko-fi</a></div></header>
+
+<main class="wrap">
+  <section class="top" aria-labelledby="t">
+    <span class="path">C:\SCATTERFALL&gt; SETUP.EXE</span>
+    <h1 id="t" class="glow">Play Scatterfall free</h1>
+    <p class="lede">A top-down team shooter set in Lansing, 1992. Download it, install it, and join the fight online. It's pre-alpha: rough edges, new builds often.</p>
+    <div class="big">
+      <a class="dl" id="dl" href="#">Download for Windows</a>
+      <p class="small" id="dlmeta"></p>
+      <p class="small" id="status" hidden></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how">How to play</h2>
+    <ol class="steps">
+      <li><b>Download</b> the installer with the button above.</li>
+      <li><b>Run it.</b> <span class="warn">Windows may warn you, because we're not code-signed yet: click "More info", then "Run anyway".</span></li>
+      <li><b>Open the game</b> from the Start menu or the desktop shortcut.</li>
+      <li><b>Pick Online.</b> It joins our server, play.scatterfall.com, on its own.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="req">
+    <h2 id="req">What you need</h2>
+    <table>
+      <tr><td>System</td><td>Windows 10 or 11, 64-bit</td></tr>
+      <tr><td>Graphics</td><td>A dedicated graphics card from about 2016 or newer, with 4 GB+ video memory</td></tr>
+      <tr><td>Memory</td><td>16 GB RAM</td></tr>
+      <tr><td>Disk</td><td id="disk">Under 10 GB free (final size when the build is up)</td></tr>
+      <tr><td>Internet</td><td>Needed to play online</td></tr>
+    </table>
+  </section>
+
+  <section aria-labelledby="news">
+    <h2 id="news">Get told about new builds</h2>
+    <p class="small">Email <a href="mailto:hello@scatterfall.com?subject=Tell%20me%20when%20Scatterfall%20updates">hello@scatterfall.com</a> and we'll let you know, or follow along:</p>
+    <div class="links" id="follow"></div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>&copy; 2026 SCATTERFALL</span><span><a href="/">Home</a> &middot; <a href="wishlist.html">Wishlist</a> &middot; SCATTERFALL.COM</span></div></footer>
+
+<script>
+// ---- Edit these when the installer is uploaded ----
+var INSTALLER = {
+  ready: false,                       // true once the QB says "installer uploaded"
+  url: "https://pub-3ba9db73f5d34fc88301cc20b268ca41.r2.dev/Scatterfall_Setup.exe",
+  version: "",                        // e.g. "0.1.0"
+  size: ""                            // e.g. "1.4 GB"
+};
+var STATUS_URL = "";                  // later: a JSON endpoint like {"status":"ONLINE","players":12}
+var FOLLOW = [["YouTube", "https://www.youtube.com/@Scatterfall"], ["Instagram", "https://www.instagram.com/scatterfall"]];
+// ---------------------------------------------------
+(function () {
+  var a = document.getElementById('dl'), m = document.getElementById('dlmeta');
+  if (INSTALLER.ready) {
+    a.href = INSTALLER.url; a.setAttribute('download', '');
+    m.textContent = ['Windows installer', INSTALLER.version && 'version ' + INSTALLER.version, INSTALLER.size].filter(Boolean).join(' \u00b7 ');
+    if (INSTALLER.size) document.getElementById('disk').textContent = 'About ' + INSTALLER.size + ' to download, plus room to install';
+  } else {
+    a.textContent = 'Coming soon'; a.className = 'dl soon'; a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true');
+    m.innerHTML = 'The first public build is almost ready. Email <a href="mailto:hello@scatterfall.com?subject=Tell%20me%20when%20Scatterfall%20is%20out">hello@scatterfall.com</a> and we\'ll tell you the day it\'s up.';
+  }
+  var f = document.getElementById('follow');
+  FOLLOW.forEach(function (x) { var l = document.createElement('a'); l.href = x[1]; l.target = '_blank'; l.rel = 'noopener'; l.textContent = x[0]; f.appendChild(l); });
+  if (STATUS_URL) fetch(STATUS_URL, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+    var s = document.getElementById('status'); s.hidden = false;
+    s.innerHTML = 'Server: <b>' + String(j.status || 'UNKNOWN').replace(/[<>&]/g, '') + '</b>' + (j.players != null ? ' \u00b7 ' + (+j.players) + ' playing' : '');
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>
