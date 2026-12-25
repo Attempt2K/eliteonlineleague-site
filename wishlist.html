@@ -79,7 +79,7 @@ footer a { color: var(--dim); }
     <p class="lede">These are the pieces the game still needs. Most of the art, animation and sound is already bought and going in. Each item says what it adds to the game and what it costs. Fund the one you like, and when it's in the game you'll see it here.</p>
     <div class="how">
       <div><b>1. Pick an item</b><span>Anything below, big or small.</span></div>
-      <div><b>2. Tip on Ko-fi</b><span>Write the item's name in your message, for example "for the houses".</span></div>
+      <div><b>2. Tip on Ko-fi</b><span>Write the item's name in your message, for example "for the Steam page".</span></div>
       <div><b>3. See it in the game</b><span>Funded items get bought, built in and shown off here.</span></div>
     </div>
     <div class="total glow" aria-live="polite"><span id="sum"></span><span id="count"></span></div>
@@ -97,8 +97,12 @@ footer a { color: var(--dim); }
 // group: "now" (the fight), "next" (the town and the match), "later" (big buys).
 const KOFI = "https://ko-fi.com/scatterfall";
 const ITEMS = [
-  { group: "next",  name: "Houses for the neighbourhood", price: 119.99, adds: "A thousand-piece kit for real houses with porches, yards and full interiors, so the fight can spill off main street into the homes.", where: "Residential Houses - Modular Pack, PropHaus, Fab", link: "https://www.fab.com/listings/01d55fcd-24f2-418b-8723-91b212912257" },
-  { group: "later", name: "A fast portable drive",        price: 190,    adds: "A 1 TB drive to back up the game and its art library, and carry the build between PCs.", where: "Samsung T7 Portable SSD, 1 TB: about $190 now, past sales $70-110; bought on a sale" },
+  { group: "now",   name: "Steam store page", price: 100, adds: "The fee to list Scatterfall on Steam, so you can wishlist it there and get told the day it's out.", where: "Steam's one-time listing fee" },
+  { group: "now",   name: "Monsters + hover tanks", price: 75, adds: "An animated armoured cobra boss, a swarm bug, two hover tanks and a harvester to defend in a new event.", where: "Ready-made, animated creature and vehicle packs" },
+  { group: "next",  name: "Poster + logo illustrator", price: 150, adds: "Hand-drawn VHS-style poster art by a real artist, for the store page and the box.", where: "One commission from an illustrator" },
+  { group: "next",  name: "Map builder for a weekend", price: 150, adds: "A person dresses one full city block with our props, so it looks lived-in, street by street.", where: "A weekend of a level artist's time" },
+  { group: "later", name: "Texture painting app", price: 150, adds: "One matching, polished look across all our models instead of a mix of styles.", where: "A texture painting program licence" },
+  { group: "later", name: "Installer signing certificate", price: 200, adds: "So Windows trusts the game's installer and doesn't warn you off it. Needed before launch. Yearly.", where: "A code-signing certificate, per year" },
 ];
 const GROUPS = {
   now:   ["Now: the fight", "What makes the first 30 seconds of a fight look and feel right."],
